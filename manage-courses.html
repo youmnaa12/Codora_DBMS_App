@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Courses | Codora Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .management {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .management-header a {
+            color: #7a1ffc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .course-form {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(40, 20, 100, .08);
+            margin-bottom: 30px;
+        }
+
+        .course-form h2 {
+            margin-top: 0;
+            color: #24104f;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .course-form input,
+        .course-form textarea,
+        .course-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .course-form textarea {
+            min-height: 90px;
+            resize: vertical;
+            margin-top: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .form-actions button,
+        .edit-btn,
+        .delete-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-btn, .edit-btn {
+            background: #7a1ffc;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #eee;
+            color: #333;
+        }
+
+        .delete-btn {
+            background: #ffe7e7;
+            color: #bd2525;
+        }
+
+        .courses-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .courses-table th,
+        .courses-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .courses-table th {
+            background: #f0eaff;
+            color: #32106b;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .message {
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="management">
+        <div class="management-header">
+            <div>
+                <h1>Manage Courses</h1>
+                <p>Add, update, and delete academy courses.</p>
+            </div>
+            <a href="index.html">← Back to Home</a>
+        </div>
+
+        <section class="course-form">
+            <h2 id="form-title">Add New Course</h2>
+
+            <form id="course-form">
+                <input type="hidden" id="course-id">
+
+                <div class="form-grid">
+                    <input type="text" id="title" placeholder="Course title" required>
+
+                    <select id="course-type" required>
+                        <option value="">Select course type</option>
+                        <option value="in_person">In Person</option>
+                        <option value="recorded">Recorded</option>
+                        <option value="live_online">Live Online</option>
+                    </select>
+
+                    <input type="number" id="price" placeholder="Course price" min="0" step="0.01" required>
+
+                    <select id="status" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <textarea id="description" placeholder="Course description"></textarea>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn" id="save-btn">Add Course</button>
+                    <button type="button" class="cancel-btn" id="cancel-btn" hidden>Cancel</button>
+                </div>
+
+                <p class="message" id="message"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>All Courses</h2>
+            <p id="course-count">Loading courses...</p>
+
+            <div class="table-wrapper">
+                <table class="courses-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courses-table-body">
+                        <tr>
+                            <td colspan="6">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="manage-courses.js"></script>
+</body>
+</html>

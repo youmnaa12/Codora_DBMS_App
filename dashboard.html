@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codora Academy - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+            <h2>Codora <span>Academy</span></h2>
+            <p>Academy Management System</p>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="index.html">
+                <span class="nav-icon">📚</span>
+                Browse Courses
+            </a>
+
+            <a href="manage-courses.html">
+                <span class="nav-icon">📖</span>
+                Manage Courses
+            </a>
+
+            <a href="manage-students.html">
+                <span class="nav-icon">🎓</span>
+                Students
+            </a>
+
+            <a href="manage-instructors.html">
+                <span class="nav-icon">👨‍🏫</span>
+                Instructors
+            </a>
+
+            <a href="manage-parents.html">
+                <span class="nav-icon">👨‍👩‍👧</span>
+                Parents
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Codora Academy</p>
+            <p>Learning & Management</p>
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back! Here's what's happening in your academy.</p>
+            </div>
+
+            <div class="dashboard-profile">👤</div>
+        </header>
+
+        <section class="dashboard-welcome">
+            <h2>Welcome to Codora Academy 👋</h2>
+            <p>
+                Manage your academy, monitor your students,
+                and keep everything organized in one place.
+            </p>
+        </section>
+
+        <h2 class="dashboard-section-title">Academy Statistics</h2>
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-purple">📚</div>
+                <p>Total Courses</p>
+                <h3 id="course-count">--</h3>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-blue">🎓</div>
+                <p>Total Students</p>
+                <h3 id="student-count">--</h3>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-cyan">👨‍🏫</div>
+                <p>Total Instructors</p>
+                <h3 id="instructor-count">--</h3>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-violet">👨‍👩‍👧</div>
+                <p>Total Parents</p>
+                <h3 id="parent-count">--</h3>
+            </div>
+
+        </section>
+
+        <h2 class="dashboard-section-title">Management Center</h2>
+
+        <section class="dashboard-management">
+
+            <a href="manage-courses.html" class="dashboard-link-card">
+                <div class="management-icon">📚</div>
+                <div>
+                    <h3>Manage Courses</h3>
+                    <p>Add, edit and delete academy courses.</p>
+                </div>
+            </a>
+
+            <a href="manage-students.html" class="dashboard-link-card">
+                <div class="management-icon">🎓</div>
+                <div>
+                    <h3>Manage Students</h3>
+                    <p>View and manage student accounts.</p>
+                </div>
+            </a>
+
+            <a href="manage-instructors.html" class="dashboard-link-card">
+                <div class="management-icon">👨‍🏫</div>
+                <div>
+                    <h3>Manage Instructors</h3>
+                    <p>View and manage instructor accounts.</p>
+                </div>
+            </a>
+
+            <a href="manage-parents.html" class="dashboard-link-card">
+                <div class="management-icon">👨‍👩‍👧</div>
+                <div>
+                    <h3>Manage Parents</h3>
+                    <p>View and manage parent accounts.</p>
+                </div>
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="dashboard.js"></script>
+</body>
+</html>

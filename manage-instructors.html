@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Instructors | Codora Academy</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .management {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .management-header a {
+            color: #7a1ffc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .instructor-form {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(40, 20, 100, .08);
+            margin-bottom: 30px;
+        }
+
+        .instructor-form h2 {
+            margin-top: 0;
+            color: #24104f;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .instructor-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .form-actions button,
+        .edit-btn,
+        .delete-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-btn, .edit-btn {
+            background: #7a1ffc;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #eee;
+            color: #333;
+        }
+
+        .delete-btn {
+            background: #ffe7e7;
+            color: #bd2525;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .instructors-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .instructors-table th,
+        .instructors-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .instructors-table th {
+            background: #f0eaff;
+            color: #32106b;
+        }
+
+        .instructor-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="management">
+
+        <div class="management-header">
+            <div>
+                <h1>Manage Instructors</h1>
+                <p>View, add, update, and delete instructor accounts.</p>
+            </div>
+
+            <a href="index.html">← Back to Home</a>
+        </div>
+
+        <section class="instructor-form">
+
+            <h2 id="form-title">Add New Instructor</h2>
+
+            <form id="instructor-form">
+
+                <input type="hidden" id="instructor-id">
+
+                <div class="form-grid">
+
+                    <input
+                        type="text"
+                        id="full-name"
+                        placeholder="Full Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email Address"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="date-of-birth"
+                    >
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                        id="save-btn"
+                    >
+                        Add Instructor
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancel-btn"
+                        hidden
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p class="message" id="message"></p>
+
+            </form>
+
+        </section>
+
+        <section>
+
+            <h2>All Instructors</h2>
+
+            <p id="instructor-count">Loading instructors...</p>
+
+            <div class="table-wrapper">
+
+                <table class="instructors-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Date of Birth</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="instructors-table-body">
+
+                        <tr>
+                            <td colspan="5">Loading...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="manage-instructors.js"></script>
+
+</body>
+</html>

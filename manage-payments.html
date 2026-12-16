@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Payments | Codora Academy</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+            <h2>Codora <span>Academy</span></h2>
+            <p>Management System</p>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="dashboard-nav">
+
+            <a href="dashboard.html">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="index.html">
+                <span class="nav-icon">⌂</span>
+                Home
+            </a>
+
+            <a href="manage-courses.html">
+                <span class="nav-icon">▤</span>
+                Manage Courses
+            </a>
+
+            <a href="manage-students.html">
+                <span class="nav-icon">♙</span>
+                Manage Students
+            </a>
+
+            <a href="manage-instructors.html">
+                <span class="nav-icon">♧</span>
+                Manage Instructors
+            </a>
+
+            <a href="manage-parents.html">
+                <span class="nav-icon">♧</span>
+                Manage Parents
+            </a>
+
+            <a href="manage-payments.html" class="active">
+                <span class="nav-icon">＄</span>
+                Manage Payments
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>© 2026 Codora Academy</p>
+            <p>All rights reserved.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <h1>Payment Management</h1>
+                <p>Manage and track all student payments.</p>
+            </div>
+
+            <div class="dashboard-profile">A</div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="dashboard-welcome">
+
+            <h2>Financial Overview</h2>
+
+            <p>
+                Keep track of student payments, monitor transactions,
+                and manage payment statuses easily.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <h2 class="dashboard-section-title">Payment Statistics</h2>
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-purple">💰</div>
+                <p>Total Payments</p>
+                <h3 id="total-payments">0</h3>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-blue">✓</div>
+                <p>Paid Payments</p>
+                <h3 id="paid-payments">0</h3>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-cyan">⌛</div>
+                <p>Pending Payments</p>
+                <h3 id="pending-payments">0</h3>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-icon stat-violet">📊</div>
+                <p>Total Revenue</p>
+                <h3 id="total-revenue">0</h3>
+            </div>
+
+        </section>
+
+
+        <!-- ADD PAYMENT -->
+        <section class="payment-form-section">
+
+            <div class="payment-section-heading">
+                <div>
+                    <h2>Add New Payment</h2>
+                    <p>Fill in the details to record a new student payment.</p>
+                </div>
+            </div>
+
+            <form id="payment-form">
+
+                <div class="payment-form-grid">
+
+                    <div class="payment-field">
+                        <label for="student-id">Student</label>
+                        <select id="student-id" required>
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-field">
+                        <label for="course-id">Course</label>
+                        <select id="course-id" required>
+                            <option value="">Select Course</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-field">
+                        <label for="group-id">Group</label>
+                        <select id="group-id" required disabled>
+                            <option value="">Select Course First</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-field">
+                        <label for="amount">Amount</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter payment amount"
+                            required
+                        >
+                    </div>
+
+                    <div class="payment-field">
+                        <label for="payment-method">Payment Method</label>
+                        <select id="payment-method" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="Card Payment">Card Payment</option>
+                            <option value="Digital Wallet">Digital Wallet</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-field">
+                        <label for="payment-status">Payment Status</label>
+                        <select id="payment-status" required>
+                            <option value="pending">Pending</option>
+                            <option value="paid">Paid</option>
+                            <option value="failed">Failed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div id="payment-message" class="payment-message"></div>
+
+                <div class="payment-form-actions">
+                    <button type="submit" id="save-payment-btn">
+                        + Add Payment
+                    </button>
+
+                    <button type="reset" class="payment-reset-btn">
+                        Clear Form
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PAYMENT RECORDS -->
+        <section class="payment-table-section">
+
+            <div class="payment-section-heading">
+
+                <div>
+                    <h2>Payment Records</h2>
+                    <p>View and manage all recorded payment transactions.</p>
+                </div>
+
+                <div class="payment-record-count">
+                    <span id="payment-record-count">0</span> Records
+                </div>
+
+            </div>
+
+            <div class="payment-table-wrapper">
+
+                <table class="payment-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Group</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Transaction Code</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="payments-table-body">
+                        <tr>
+                            <td colspan="10" class="payment-empty">
+                                Loading payments...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="manage-payments.js"></script>
+
+</body>
+</html>

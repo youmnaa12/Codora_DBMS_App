@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Parents - Codora Academy</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+        }
+
+        .count-card {
+            padding: 15px 22px;
+            background: #f0eaff;
+            color: #7A1FFC;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .form-card,
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #26304a;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-actions button,
+        .edit-btn,
+        .delete-btn {
+            border: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #save-btn {
+            background: #7A1FFC;
+            color: white;
+        }
+
+        #cancel-btn {
+            background: #e9e9ef;
+            color: #333;
+            display: none;
+        }
+
+        .edit-btn {
+            background: #e8e1ff;
+            color: #6d28d9;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            background: #ffe5e5;
+            color: #d62828;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #7A1FFC;
+            background: #f8f5ff;
+        }
+
+        #message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+        }
+
+        #message.success {
+            display: block;
+            background: #e5f8eb;
+            color: #187a37;
+        }
+
+        #message.error {
+            display: block;
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <div class="page-header">
+            <div>
+                <h1>Manage Parents</h1>
+                <p>View and manage academy parents.</p>
+            </div>
+
+            <div class="count-card">
+                Total Parents:
+                <span id="parent-count">0</span>
+            </div>
+        </div>
+
+
+        <!-- PARENT FORM -->
+
+        <section class="form-card">
+
+            <h2 id="form-title">Add New Parent</h2>
+
+            <div id="message"></div>
+
+            <form id="parent-form">
+
+                <input type="hidden" id="parent-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input
+                            type="text"
+                            id="full-name"
+                            placeholder="Enter parent's full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-of-birth">Date of Birth</label>
+                        <input
+                            type="date"
+                            id="date-of-birth"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter password"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="save-btn">
+                        Add Parent
+                    </button>
+
+                    <button type="button" id="cancel-btn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PARENTS TABLE -->
+
+        <section class="table-card">
+
+            <h2>Parents List</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Date of Birth</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="parents-table-body">
+
+                        <tr>
+                            <td colspan="5" style="text-align:center;">
+                                Loading parents...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="manage-parents.js"></script>
+
+</body>
+</html>
